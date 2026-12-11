@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የመንጃ ፈተና ቦት | Driving License Exam Bot</title>
+  <meta name="description" content="Pass your Ethiopian driving license theory exam. Practice in Amharic, take mock exams, learn road signs. Free to start!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-900: #0b2e1f;
+      --green-800: #123a28;
+      --green-700: #1a5c3a;
+      --green-600: #1f7a4d;
+      --green-500: #2a9962;
+      --gold-500: #f5b81c;
+      --gold-400: #ffd44d;
+      --cream: #faf7f0;
+      --white: #ffffff;
+      --ink: #14231b;
+      --muted: #5c6b62;
+      --error: #d64545;
+      --radius: 16px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans Ethiopic", "Inter", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--green-900);
+      color: var(--white);
+      padding: 20px 0;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--gold-500); color: var(--green-900);
+      display: grid; place-items: center; font-size: 1.1rem; font-weight: 700;
+    }
+    .nav-cta {
+      background: var(--gold-500); color: var(--green-900);
+      padding: 10px 20px; border-radius: 999px; text-decoration: none;
+      font-weight: 700; font-size: 0.95rem; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--gold-400); transform: translateY(-1px); }
+
+    .hero {
+      background: linear-gradient(160deg, var(--green-900) 0%, var(--green-700) 70%);
+      color: var(--white);
+      padding: 72px 0 88px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: auto 0 -1px 0;
+      height: 60px; background: var(--cream);
+      clip-path: ellipse(75% 100% at 50% 100%);
+    }
+    .hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.8rem); line-height: 1.25; font-weight: 700; }
+    .hero .sub {
+      margin: 18px auto 0; max-width: 560px;
+      font-size: clamp(1rem, 2.2vw, 1.15rem); opacity: 0.92;
+    }
+    .btn-open {
+      display: inline-block; margin-top: 34px;
+      background: var(--gold-500); color: var(--green-900);
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem); font-weight: 700;
+      padding: 18px 44px; border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(245, 184, 28, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-open:hover { background: var(--gold-400); transform: translateY(-2px); box-shadow: 0 14px 36px rgba(245, 184, 28, 0.45); }
+    .hero-note { margin-top: 14px; font-size: 0.9rem; opacity: 0.8; }
+
+    .features { padding: 64px 0 24px; }
+    .features h2, .pricing-card h2, .faq h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); text-align: center; color: var(--green-800); }
+    .grid {
+      margin-top: 36px;
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: 0 4px 18px rgba(11, 46, 31, 0.07);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(11, 46, 31, 0.12); }
+    .card .icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: #e8f3ec; color: var(--green-600);
+      display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.05rem; color: var(--green-800); margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    .pricing { padding: 48px 0 64px; }
+    .pricing-card {
+      max-width: 460px; margin: 36px auto 0;
+      background: var(--green-900); color: var(--white);
+      border-radius: 22px; padding: 38px 30px; text-align: center;
+      box-shadow: 0 18px 44px rgba(11, 46, 31, 0.35);
+    }
+    .pricing-card .price { font-size: 2.4rem; font-weight: 700; color: var(--gold-400); margin: 10px 0 4px; }
+    .pricing-card .per { font-size: 0.9rem; opacity: 0.75; }
+    .pricing-card ul { list-style: none; margin: 22px 0 26px; text-align: left; }
+    .pricing-card li { padding: 8px 0 8px 30px; position: relative; font-size: 0.95rem; }
+    .pricing-card li::before { content: "✓"; position: absolute; left: 4px; color: var(--gold-400); font-weight: 700; }
+    .free-tag {
+      display: inline-block; background: rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 6px 16px; font-size: 0.85rem;
+    }
+
+    .faq { padding: 0 0 72px; }
+    .faq details {
+      background: var(--white); border-radius: 12px;
+      margin-top: 12px; padding: 16px 20px;
+      box-shadow: 0 3px 12px rgba(11, 46, 31, 0.06);
+    }
+    .faq summary { font-weight: 600; cursor: pointer; color: var(--green-800); }
+    .faq details p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
+
+    footer { background: var(--green-900); color: rgba(255,255,255,0.75); text-align: center; padding: 28px 0; font-size: 0.88rem; }
+    footer a { color: var(--gold-400); }
+
+    @media (max-width: 480px) {
+      .hero { padding: 56px 0 72px; }
+      .btn-open { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo"><span class="logo-badge">🚗</span> የመንጃ ፈተና ቦት</div>
+      <a class="nav-cta" href="https://t.me/YourBotUsername" target="_blank" rel="noopener">ጀምር / Start</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>የመንጃ ፈተናዎን በአማርኛ ያልፉ!<br />Pass your driving exam in Amharic</h1>
+      <p class="sub">
+        በቴሌግራም ላይ የሚሠራ የመንጃ ፈተና መማሪያ- ምልክቶች፣ የትራፍክ ህጎች እና ሙከራ ፈተናዎች።<br />
+        Practice questions, road signs and timed mock exams — right inside Telegram.
+      </p>
+      <a class="btn-open" href="https://t.me/YourBotUsername" target="_blank" rel="noopener">▶ ቦቱን ይክፈቱ / Open the Bot</a>
+      <p class="hero-note">🆓 በነፃ ይጀምሩ — 10 free questions every day, no signup needed</p>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2>ምን ያገኛሉ? / What you get</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>ልምምድ / Practice</h3>
+          <p>በምድብ ይለማመዱ- የመንገድ ምልክቶች፣ የትራፍክ ህጎች፣ ደህንነት እና ሌሎችም። Practice by category with instant explanations.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>የሙከራ ፈተና / Mock Exam</h3>
+          <p>እንደ እውነተኛ ፈተና- ጊዜ የተቆጣጠረ እና ውጤት የሚንቀሳቀስ። Timed mock exams that feel like the real thing.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🚏</div>
+          <h3>የመንገድ ምልክቶች / Road Signs</h3>
+          <p>ምልክቶችን በካርድ ይማሩ። Flashcards to master every road sign fast.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>የእድገት ዕይታ / Progress</h3>
+          <p>ዝግጁነዎን በመቶኛው ይመልከቱ። See your readiness percentage and weak areas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="container">
+      <div class="pricing-card">
+        <span class="free-tag">Free tier: 10 questions/day</span>
+        <h2>⭐ Full Access</h2>
+        <div class="price">300 birr</div>
+        <div class="per">one-time payment · telebirr / CBE Birr</div>
+        <ul>
+          <li>Unlimited practice questions</li>
+          <li>Unlimited mock exams</li>
+          <li>All road sign flashcards</li>
+          <li>Review every mistake you make</li>
+          <li>Access unlocks instantly after approval</li>
+        </ul>
+        <a class="btn-open" href="https://t.me/YourBotUsername" target="_blank" rel="noopener">ጀምር / Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="container">
+      <h2>ጥያቄዎች / FAQ</h2>
+      <details>
+        <summary>እንዴት እከፍላለሁ? / How do I pay?</summary>
+        <p>Pay with telebirr or CBE Birr and send the screenshot to the bot. Your full access is unlocked as soon as it is approved.</p>
+      </details>
+      <details>
+        <summary>በአማርኛ ነው? / Is it in Amharic?</summary>
+        <p>Yes! All questions are in Amharic, with optional English if you prefer.</p>
+      </details>
+      <details>
+        <summary>ነፃ ነው? / Is it free?</summary>
+        <p>You get 10 free questions every day. Upgrade any time for unlimited practice and mock exams.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      የመንጃ ፈተና ቦት · <a href="https://t.me/YourBotUsername" target="_blank" rel="noopener">t.me/YourBotUsername</a>
+    </div>
+  </footer>
+</body>
+</html>
