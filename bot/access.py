@@ -1,8 +1,24 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from bot import db
 from bot.config import config
-from bot.questions import all_questions
+from bot.questions import category_names
+
+
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _parse_iso_utc(raw: str) -> datetime | None:
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
 
 
 async def get_user(user_id: int, full_name: str = "", username: str = "") -> tuple:
@@ -34,15 +50,18 @@ async def has_access(user_id: int) -> bool:
     row = await db.fetch_one("SELECT paid_until FROM users WHERE user_id=?", (user_id,))
     if not row or not row[0]:
         return False
-    try:
-        return datetime.fromisoformat(row[0]) > datetime.utcnow()
-    except ValueError:
-        return False
+    until = _parse_iso_utc(row[0])
+    return bool(until and until > _utcnow())
 
 
-async def grant_access(user_id: int) -> None:
-    until = (datetime.utcnow() + timedelta(days=config.access_days)).isoformat()
-    await db.execute("UPDATE users SET paid_until=? WHERE user_id=?", (until, user_id))
+async def grant_access(user_id: int) -> datetime:
+    now = _utcnow()
+    row = await db.fetch_one("SELECT paid_until FROM users WHERE user_id=?", (user_id,))
+    current = _parse_iso_utc(row[0]) if row and row[0] else None
+    base = current if current and current > now else now
+    until = base + timedelta(days=config.access_days)
+    await db.execute("UPDATE users SET paid_until=? WHERE user_id=?", (until.isoformat(), user_id))
+    return until
 
 
 async def today_usage(user_id: int) -> int:
@@ -53,25 +72,27 @@ async def today_usage(user_id: int) -> int:
     return row[0] if row else 0
 
 
-async def progress_summary(user_id: int) -> dict:
+async def can_answer_free(user_id: int) -> bool:
+    if await has_access(user_id):
+        return True
+    return await today_usage(user_id) < config.daily_free_limit
+
+
+async def progress_summary(user_id: int, lang: str = "am") -> dict:
     rows = await db.fetch_all(
         "SELECT category, COUNT(*), SUM(correct) FROM answers WHERE user_id=? GROUP BY category",
         (user_id,),
     )
     total_answers = sum(r[1] for r in rows)
     total_correct = sum(r[2] or 0 for r in rows)
-    from bot.questions import load_bank
-
-    names = load_bank()[1]
+    names = category_names(lang)
     weak = []
-    per_cat = {}
     for cat, cnt, ok in rows:
         acc = round((ok or 0) * 100 / cnt)
-        per_cat[cat] = acc
         if acc < 60:
             weak.append(f"• {names.get(cat, cat)} - {acc}%")
     readiness = 0
-    n_cats = len(set(names))
+    n_cats = len(names)
     if rows:
         avg_acc = round(total_correct * 100 / total_answers) if total_answers else 0
         coverage = round(len(rows) * 100 / max(n_cats, 1))
