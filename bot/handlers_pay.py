@@ -18,16 +18,17 @@ async def on_photo(message: Message):
     if await access.has_access(uid):
         await message.answer(t(lang, "already_paid"))
         return
-    await db.execute(
+    payment_id = await db.execute_insert(
         "INSERT INTO payments(user_id, method, status) VALUES(?, 'screenshot', 'pending')",
         (uid,),
     )
     kb = InlineKeyboardBuilder()
-    kb.button(text="✅ Approve", callback_data=f"cb:pay_approve:{uid}")
-    kb.button(text="❌ Reject", callback_data=f"cb:pay_reject:{uid}")
+    kb.button(text="✅ Approve", callback_data=f"cb:pay_approve:{payment_id}:{uid}")
+    kb.button(text="❌ Reject", callback_data=f"cb:pay_reject:{payment_id}:{uid}")
     kb.adjust(2)
     caption = (
         "💳 <b>Payment screenshot</b>\n"
+        f"Payment #{payment_id}\n"
         f"From: <a href='tg://user?id={uid}'>{html.escape(message.from_user.full_name)}</a> "
         f"(<code>{uid}</code>)"
     )
@@ -61,14 +62,40 @@ async def maybe_record_commission(student_id: int) -> None:
     )
 
 
+def _parse_pay_cb(data: str) -> tuple[int, int]:
+    parts = data.split(":")
+    if len(parts) == 4:
+        return int(parts[2]), int(parts[3])
+    # Backwards compatibility for legacy cb:pay_approve:<uid>
+    return 0, int(parts[-1])
+
+
 @router.callback_query(lambda c: c.data and c.data.startswith("cb:pay_approve:"))
 async def cb_pay_approve(cb: CallbackQuery):
-    uid = int(cb.data.split(":")[-1])
+    if not config.is_admin(cb.from_user.id):
+        await cb.answer(t("en", "unauthorized"), show_alert=True)
+        return
+
+    payment_id, uid = _parse_pay_cb(cb.data)
+    if payment_id:
+        updated = await db.execute(
+            "UPDATE payments SET status='approved' WHERE id=? AND status='pending'",
+            (payment_id,),
+        )
+    else:
+        updated = await db.execute(
+            "UPDATE payments SET status='approved' WHERE user_id=? AND status='pending'",
+            (uid,),
+        )
+    if updated == 0:
+        await cb.answer(t("en", "pay_already_handled"), show_alert=True)
+        try:
+            await cb.message.edit_reply_markup(reply_markup=None)
+        except Exception:
+            pass
+        return
+
     await access.grant_access(uid)
-    await db.execute(
-        "UPDATE payments SET status='approved' WHERE user_id=? AND status='pending'",
-        (uid,),
-    )
     await maybe_record_commission(uid)
     lang = await access.get_lang(uid)
     try:
@@ -81,11 +108,29 @@ async def cb_pay_approve(cb: CallbackQuery):
 
 @router.callback_query(lambda c: c.data and c.data.startswith("cb:pay_reject:"))
 async def cb_pay_reject(cb: CallbackQuery):
-    uid = int(cb.data.split(":")[-1])
-    await db.execute(
-        "UPDATE payments SET status='rejected' WHERE user_id=? AND status='pending'",
-        (uid,),
-    )
+    if not config.is_admin(cb.from_user.id):
+        await cb.answer(t("en", "unauthorized"), show_alert=True)
+        return
+
+    payment_id, uid = _parse_pay_cb(cb.data)
+    if payment_id:
+        updated = await db.execute(
+            "UPDATE payments SET status='rejected' WHERE id=? AND status='pending'",
+            (payment_id,),
+        )
+    else:
+        updated = await db.execute(
+            "UPDATE payments SET status='rejected' WHERE user_id=? AND status='pending'",
+            (uid,),
+        )
+    if updated == 0:
+        await cb.answer(t("en", "pay_already_handled"), show_alert=True)
+        try:
+            await cb.message.edit_reply_markup(reply_markup=None)
+        except Exception:
+            pass
+        return
+
     lang = await access.get_lang(uid)
     try:
         await cb.bot.send_message(uid, t(lang, "pay_rejected"))
