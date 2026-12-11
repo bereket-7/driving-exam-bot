@@ -1,5 +1,5 @@
 from aiogram.filters.callback_data import CallbackData
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.types import InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 
@@ -19,6 +19,7 @@ def main_menu(lang: str) -> InlineKeyboardMarkup:
     kb.button(text=t(lang, "review"), callback_data=CB(action="review"))
     kb.button(text=t(lang, "progress"), callback_data=CB(action="progress"))
     kb.button(text=t(lang, "upgrade"), callback_data=CB(action="upgrade"))
+    kb.button(text=t(lang, "referral_btn"), callback_data=CB(action="referral"))
     kb.button(text=t(lang, "language"), callback_data=CB(action="language"))
     kb.adjust(1)
     return kb.as_markup()
@@ -26,7 +27,6 @@ def main_menu(lang: str) -> InlineKeyboardMarkup:
 
 def categories(lang: str) -> InlineKeyboardMarkup:
     from bot.questions import category_names
-    from bot.texts import t
 
     kb = InlineKeyboardBuilder()
     for code, name in category_names(lang).items():
@@ -35,18 +35,35 @@ def categories(lang: str) -> InlineKeyboardMarkup:
     return kb.as_markup()
 
 
-def question_kb(options: list[str], pos: int, total: int, lang: str, show_answer: bool = False, chosen: int | None = None) -> InlineKeyboardMarkup:
+def question_kb(
+    options: list[str],
+    pos: int,
+    total: int,
+    lang: str,
+    show_answer: bool = False,
+    chosen: int | None = None,
+    correct_idx: int | None = None,
+) -> InlineKeyboardMarkup:
+    from bot.texts import t
+
     kb = InlineKeyboardBuilder()
     for i, opt in enumerate(options):
         label = f"{chr(0x1F1E6 + i)} {opt}"
-        if show_answer and i == chosen:
-            label = f"✅ {opt}"
-        elif show_answer and chosen is not None:
-            pass
-        kb.button(text=label, callback_data=CB(action="answer", value=str(i), pos=pos))
+        if show_answer:
+            if correct_idx is not None and i == correct_idx:
+                label = f"✅ {opt}"
+            elif chosen is not None and i == chosen and i != correct_idx:
+                label = f"❌ {opt}"
+            cb_data = CB(action="noop")
+        else:
+            cb_data = CB(action="answer", value=str(i), pos=pos)
+        kb.button(text=label, callback_data=cb_data)
     if show_answer:
         last = pos + 1 >= total
-        kb.button(text=t(lang, "quit") if last else t(lang, "next"), callback_data="cb:quit" if last else CB(action="next", pos=pos + 1))
+        kb.button(
+            text=t(lang, "quit") if last else t(lang, "next"),
+            callback_data="cb:quit" if last else CB(action="next", pos=pos + 1),
+        )
     kb.adjust(1)
     return kb.as_markup()
 
@@ -74,5 +91,14 @@ def lang_kb() -> InlineKeyboardMarkup:
 def back_menu(lang: str) -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     kb.button(text="🏠", callback_data=CB(action="menu"))
+    kb.adjust(1)
+    return kb.as_markup()
+
+
+def skip_referral_kb(lang: str) -> InlineKeyboardMarkup:
+    from bot.texts import t
+
+    kb = InlineKeyboardBuilder()
+    kb.button(text=t(lang, "skip_btn"), callback_data=CB(action="skip_referral"))
     kb.adjust(1)
     return kb.as_markup()
