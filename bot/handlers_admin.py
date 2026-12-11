@@ -1,10 +1,13 @@
+import asyncio
 import html
 import json
+from datetime import datetime, timezone
 
-from aiogram import F, Router
+from aiogram import Router
+from aiogram.exceptions import TelegramForbiddenError, TelegramRetryAfter
+from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.filters import Command
 from aiogram.types import Message
 
 from bot import db
@@ -13,9 +16,6 @@ from bot.questions import load_bank
 
 router = Router()
 
-broadcast_admins: set[int] = set()
-addq_admins: set[int] = set()
-
 
 class AdminState(StatesGroup):
     broadcast = State()
@@ -23,7 +23,7 @@ class AdminState(StatesGroup):
 
 
 def is_admin(user_id: int) -> bool:
-    return str(user_id) in config.admin_ids
+    return config.is_admin(user_id)
 
 
 @router.message(Command("report"))
@@ -50,17 +50,20 @@ async def cmd_report(message: Message):
 async def cmd_stats(message: Message):
     if not is_admin(message.from_user.id):
         return
+    now_iso = datetime.now(timezone.utc).isoformat()
     users = (await db.fetch_one("SELECT COUNT(*) FROM users"))[0]
-    paid = (await db.fetch_one("SELECT COUNT(*) FROM users WHERE paid_until != ''"))[0]
-    active_today = (await db.fetch_one(
-        "SELECT COUNT(DISTINCT user_id) FROM answers WHERE date(answered_at)=date('now')"
-    ))[0]
-    revenue = paid * config.price_birr
+    active_paid = (await db.fetch_one("SELECT COUNT(*) FROM users WHERE paid_until > ?", (now_iso,)))[0]
+    approved_payments = (await db.fetch_one("SELECT COUNT(*) FROM payments WHERE status='approved'"))[0]
+    active_today = (
+        await db.fetch_one("SELECT COUNT(DISTINCT user_id) FROM answers WHERE date(answered_at)=date('now')")
+    )[0]
+    revenue = approved_payments * config.price_birr
     pending = (await db.fetch_one("SELECT COUNT(*) FROM payments WHERE status='pending'"))[0]
     await message.answer(
         "<b>📈 Stats</b>\n\n"
         f"👥 Users: {users}\n"
-        f"⭐ Paid users: {paid}\n"
+        f"⭐ Active paid users: {active_paid}\n"
+        f"✅ Approved payments: {approved_payments}\n"
         f"🟢 Active today: {active_today}\n"
         f"⏳ Pending payments: {pending}\n"
         f"💰 Revenue: {revenue} birr"
@@ -88,13 +91,22 @@ async def on_broadcast(message: Message, state: FSMContext):
     await state.clear()
     rows = await db.fetch_all("SELECT user_id FROM users")
     sent = 0
+    failed = 0
     for (uid,) in rows:
         try:
             await message.send_copy(uid)
             sent += 1
-        except Exception:
-            pass
-    await message.answer(f"📨 Broadcast sent to {sent} users.")
+        except TelegramRetryAfter as e:
+            await asyncio.sleep(e.retry_after)
+            try:
+                await message.send_copy(uid)
+                sent += 1
+            except Exception:
+                failed += 1
+        except (TelegramForbiddenError, Exception):
+            failed += 1
+        await asyncio.sleep(0.05)
+    await message.answer(f"📨 Broadcast complete. Sent: {sent}, Failed: {failed}.")
 
 
 @router.message(Command("addquestion"))
@@ -114,11 +126,25 @@ async def cmd_addquestion(message: Message, state: FSMContext):
 @router.message(AdminState.add_question)
 async def on_question_json(message: Message, state: FSMContext):
     try:
-        data = json.loads(message.text)
-        assert "id" in data and "am" in data and "en" in data, "expected id, am and en fields"
-        assert isinstance(data["am"]["options"], list) and len(data["am"]["options"]) == 4
+        data = json.loads(message.text or "")
+        assert "id" in data and "category" in data and "am" in data and "en" in data, (
+            "expected id, category, am and en fields"
+        )
+        for lang_key in ("am", "en"):
+            variant = data[lang_key]
+            assert isinstance(variant.get("question"), str) and variant["question"].strip(), (
+                f"{lang_key}.question is required"
+            )
+            assert isinstance(variant.get("options"), list) and len(variant["options"]) == 4, (
+                f"{lang_key}.options must have 4 items"
+            )
+            ans = variant.get("answer")
+            assert isinstance(ans, int) and 0 <= ans < 4, f"{lang_key}.answer must be 0..3"
         with open(config.questions_file, encoding="utf-8") as f:
             bank = json.load(f)
+        assert data["category"] in bank.get("categories", {}).get("am", {}), (
+            f"unknown category {data['category']}"
+        )
         bank["questions"] = [q for q in bank["questions"] if q["id"] != data["id"]]
         bank["questions"].append(data)
         with open(config.questions_file, "w", encoding="utf-8") as f:
