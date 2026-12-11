@@ -1,0 +1,360 @@
+{
+  "categories": {
+    "am": {
+      "road_signs": "የመንገድ ምልክቶች",
+      "traffic_rules": "የትራፊክ ህጎች",
+      "right_of_way": "የመጀመሪያ መሄድ መብት",
+      "safety": "ደህንነት",
+      "vehicle_basics": "የመኪና መሠረታዊ እውቀት"
+    },
+    "en": {
+      "road_signs": "Road Signs",
+      "traffic_rules": "Traffic Rules",
+      "right_of_way": "Right of Way",
+      "safety": "Safety",
+      "vehicle_basics": "Vehicle Basics"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "category": "road_signs",
+      "image": "",
+      "am": {
+        "question": "ቀይ ቀለም ያለው ክብ ምልክት ምን ማለት ነው?",
+        "options": ["ግዴታ ትዕዛዝ", "እገዳ / ማቆም", "ማንታ", "መረጃ"],
+        "answer": 1,
+        "explanation": "ቀይ ክብ ምልክቶች እገዳ ወይም ማቆም ያሳያሉ። ለምሳሌ- እገዳ ምልክት ማለፍ እንዳለበት ያሳወቃል።"
+      },
+      "en": {
+        "question": "What does a red circular sign mean?",
+        "options": ["Mandatory instruction", "Prohibition / stop", "Warning", "Information"],
+        "answer": 1,
+        "explanation": "Red circular signs show prohibitions or stopping. For example, a no-entry sign means passing is forbidden."
+      }
+    },
+    {
+      "id": "Q002",
+      "category": "road_signs",
+      "image": "",
+      "am": {
+        "question": "ቢጫ ቀለም ያለው ሶስት ማዕዘን ምልክት ምን ያሳያል?",
+        "options": ["እገዳ", "ማንታ", "ግዴታ", "መረጃ"],
+        "answer": 1,
+        "explanation": "ቢጫ ሶስት ማዕዘን ምልክቶች ማንታ ናቸው። አሽከርካሪው ልዩ ትኩረት እንዲያደርግ ይጠይቃሉ።"
+      },
+      "en": {
+        "question": "What does a yellow triangular sign indicate?",
+        "options": ["Prohibition", "Warning", "Mandatory", "Information"],
+        "answer": 1,
+        "explanation": "Yellow triangular signs are warnings. They ask the driver to pay special attention ahead."
+      }
+    },
+    {
+      "id": "Q003",
+      "category": "road_signs",
+      "image": "images/sign_stop.jpg",
+      "am": {
+        "question": "ስለ ስቶጵ ምልክት የትኛው ትክክል ነው?",
+        "options": ["ቀንስ ብለህ ውሰድ", "ሙሉ ማቆም ግዴታ ነው", "ብቻ ቀን ላይ ይሠራል", "ለእግረኞች ብቻ ነው"],
+        "answer": 1,
+        "explanation": "በስቶጵ ምልክት ፊት ሙሉ ማቆም ግዴታ ነው። መንገድ ባዶ ቢሆንም ማቆም አለበት።"
+      },
+      "en": {
+        "question": "Which statement about a STOP sign is correct?",
+        "options": ["Slow down only", "A full stop is mandatory", "Works only during daytime", "For pedestrians only"],
+        "answer": 1,
+        "explanation": "At a STOP sign you must come to a complete stop, even if the road looks empty."
+      }
+    },
+    {
+      "id": "Q004",
+      "category": "road_signs",
+      "image": "",
+      "am": {
+        "question": "አረንጓዴ ቀለም ያለው ምልክት ምን ይጠቁማል?",
+        "options": ["እገዳ", "ግዴታ ትዕዛዝ", "ማንታ", "የመረጃ ምልክት"],
+        "answer": 1,
+        "explanation": "አረንጓዴ ክብ ምልክቶች ግዴታ ትዕዛዝ ያሳያሉ። ለምሳሌ- ወደ ቀኝ ግዴታ መታጠፍ።"
+      },
+      "en": {
+        "question": "What does a green circular sign indicate?",
+        "options": ["Prohibition", "Mandatory instruction", "Warning", "Information"],
+        "answer": 1,
+        "explanation": "Green circular signs are mandatory instructions, for example a mandatory turn to the right."
+      }
+    },
+    {
+      "id": "Q005",
+      "category": "traffic_rules",
+      "image": "",
+      "am": {
+        "question": "በከተማ ውስጥ የፍጥነት ገደብ በተለምዶ ስንት ኪ.ሜ/ሰዓት ነው?",
+        "options": ["30", "50", "80", "100"],
+        "answer": 1,
+        "explanation": "በከተማ መንገዶች የፍጥነት ገደብ ከምልክት ካልተቀመጠ በስተቀር በተለምዶ 50 ኪ.ሜ/ሰዓት ነው።"
+      },
+      "en": {
+        "question": "What is the typical speed limit inside a city?",
+        "options": ["30 km/h", "50 km/h", "80 km/h", "100 km/h"],
+        "answer": 1,
+        "explanation": "Unless a sign says otherwise, the default speed limit on urban roads is 50 km/h."
+      }
+    },
+    {
+      "id": "Q006",
+      "category": "traffic_rules",
+      "image": "",
+      "am": {
+        "question": "መኪና ሲያስኬድ የመጨረሻ መብራት ቢበራ ማለት ምን ማለት ነው?",
+        "options": ["ፍጥነት እየጨመረ ነው", "የኋላ ቀስት እየታጠፈ ነው", "መብራቱ ሰበረ", "ኃይል ቀነሰ"],
+        "answer": 1,
+        "explanation": "የኋላ ቀስት ሲታጠፍ የመጨረሻ መብራት ይበራል። የኋላ ያሉትን ማንታ ነው።"
+      },
+      "en": {
+        "question": "When braking, the rear lights of a car come on. What does this mean for drivers behind?",
+        "options": ["Speed is increasing", "The brakes are being applied", "A bulb is broken", "The battery is low"],
+        "answer": 1,
+        "explanation": "Brake lights turn on when the brake pedal is pressed; they warn following drivers to slow down."
+      }
+    },
+    {
+      "id": "Q007",
+      "category": "traffic_rules",
+      "image": "",
+      "am": {
+        "question": "ከባድ መኪናዎች ሲከታተሉ የሚፈቀደው ርቀት ምን ይሆናል?",
+        "options": ["የመደበኛ መኪና ካልን በላይ", "የመደበኛ መኪና ካልን በታች", "አያስፈልግም", "ሁለት ሜትር ብቻ"],
+        "answer": 0,
+        "explanation": "ከባድ መኪናዎች በቀንስ በኋላ ለማቆም ብዙ ርቀት ይወስዳሉ፤ ስለዚህ የበለጠ ካልን ያስፈልጋል።"
+      },
+      "en": {
+        "question": "When following a heavy truck, your following distance should be:",
+        "options": ["Longer than for a normal car", "Shorter than for a normal car", "Not important", "Exactly two meters"],
+        "answer": 0,
+        "explanation": "Heavy vehicles need a longer distance to stop, so you should keep an even bigger gap behind them."
+      }
+    },
+    {
+      "id": "Q008",
+      "category": "traffic_rules",
+      "image": "",
+      "am": {
+        "question": "በእግረኛ መስመር ላይ መኪና ማሳለጥ የትኛው ነው?",
+        "options": ["ፍጹም የተከለከለ ነው", "በቀን ብቻ ይፈቀዳል", "እግረኛ ከሌለ ይፈቀዳል", "በሌሊት ብቻ ይፈቀዳል"],
+        "answer": 0,
+        "explanation": "በእግረኛ መስመር ላይ የሞተር ተሽከርካሪ ማሳለጥ ፍጹም የተከለከለ ነው።"
+      },
+      "en": {
+        "question": "Driving a motor vehicle on a sidewalk is:",
+        "options": ["Strictly forbidden", "Allowed during the day", "Allowed if no pedestrian is there", "Allowed at night only"],
+        "answer": 0,
+        "explanation": "Motor vehicles must never drive or park on a sidewalk; it is reserved for pedestrians."
+      }
+    },
+    {
+      "id": "Q009",
+      "category": "right_of_way",
+      "image": "",
+      "am": {
+        "question": "በአብረው ስለታለን መንገድ ላይ ማለፊያ ያለበት መኪና የመጀመሪያ መብት የትኛው ነው?",
+        "options": ["ቀኝ በኩል ያለው", "ግራ በኩል ያለው", "ፈጣኑ", "ትልቁ"],
+        "answer": 0,
+        "explanation": "ምልክት የሌለበት አዲስ ወደገባ መንገድ ላይ ከቀኝ በኩል የመጣው መኪና የመጀመሪያ መብት አለው።"
+      },
+      "en": {
+        "question": "At an uncontrolled intersection, which vehicle has priority?",
+        "options": ["The one coming from the right", "The one coming from the left", "The fastest one", "The biggest one"],
+        "answer": 0,
+        "explanation": "Where no sign or signal controls the intersection, traffic approaching from the right has priority."
+      }
+    },
+    {
+      "id": "Q010",
+      "category": "right_of_way",
+      "image": "",
+      "am": {
+        "question": "የመንገድ መስመር ለእግረኞች ሲቀርብ የመጀመሪያ መብት የማን ነው?",
+        "options": ["የእግረኛ", "የመኪና", "የትልቅ መኪና", "የታክሲ"],
+        "answer": 0,
+        "explanation": "እግረኞች መውጫ ላይ ከሆኑ መኪናው ማቆም ይገባል፤ የመጀመሪያ መብት የእግረኛ ነው።"
+      },
+      "en": {
+        "question": "Who has priority at a pedestrian crossing?",
+        "options": ["Pedestrians", "Cars", "Trucks", "Taxis"],
+        "answer": 0,
+        "explanation": "You must yield to pedestrians on or waiting to step onto a pedestrian crossing."
+      }
+    },
+    {
+      "id": "Q011",
+      "category": "right_of_way",
+      "image": "",
+      "am": {
+        "question": "የተጠናቀቀ የመንገድ አውታር መብራት ቢበራ ማለት ምን ማለት ነው?",
+        "options": ["ሁሉም እንደ መብራቱ ይጓዛሉ", "ፖሊስ መምጣት አለበት", "እግረኛ ይጓዛል", "አደጋ አለ"],
+        "answer": 0,
+        "explanation": "መብራት ቢበራ ሁሉም ተሽከርካሪዎች እና እግረኞች በተጠቀሱ ምልክቶች ይጓዛሉ።"
+      },
+      "en": {
+        "question": "What does a traffic light mean for drivers when it shows green?",
+        "options": ["Proceed if the way is clear", "Stop immediately", "Sound the horn", "Reverse"],
+        "answer": 0,
+        "explanation": "Green means you may go, but only after making sure the intersection is clear and safe."
+      }
+    },
+    {
+      "id": "Q012",
+      "category": "right_of_way",
+      "image": "",
+      "am": {
+        "question": "የአሳሽ መኪና ከድህረ-መስመር ወደ ዋና መንገድ ሲወጣ የመጀመሪያ መብት ማን ነው?",
+        "options": ["በዋና መንገድ ላይ ያለው", "ወጡ", "ትልቁ", "ፈጣኑ"],
+        "answer": 0,
+        "explanation": "ከድህረ-መንገድ ወደ ዋና መንገድ የሚወጣ መኪና በዋና መንገድ ላይ ለሚጓዙ የመጀመሪያ መብት ይሰጣል።"
+      },
+      "en": {
+        "question": "A car is leaving a side road onto a main road. Who has priority?",
+        "options": ["Traffic on the main road", "The car leaving the side road", "The heavier vehicle", "The faster vehicle"],
+        "answer": 0,
+        "explanation": "Traffic on the priority (main) road keeps its right of way; the merging car must yield and wait for a safe gap."
+      }
+    },
+    {
+      "id": "Q013",
+      "category": "safety",
+      "image": "",
+      "am": {
+        "question": "የእሳተ ገምታ ማስጠንቀቂያ ሶስት ማዕዘን ምልክት በትኛው ርቀት ላይ ይቀመጣል?",
+        "options": ["ከመኪናው ጀርባ 10 ሜትር", "በቂ ርቀት ላይ ከመኪናው ጀርባ", "በመኪናው ላይ", "በገበያ ላይ"],
+        "answer": 1,
+        "explanation": "የእሳተ ገምታ ሶስት ማዕዘን ከመኪናው ጀርባ በቂ ርቀት ላይ መቀመጥ አለበት፤ ከፍተኛ ፍጥነት ላይ ርቀቱ ይጨምራል።"
+      },
+      "en": {
+        "question": "Where should you place the warning triangle after a breakdown?",
+        "options": ["10 m behind the car", "A safe distance behind the car", "On the roof of the car", "Anywhere you like"],
+        "answer": 1,
+        "explanation": "Place the triangle far enough behind your car so oncoming traffic can react in time; increase the distance on fast roads."
+      }
+    },
+    {
+      "id": "Q014",
+      "category": "safety",
+      "image": "",
+      "am": {
+        "question": "የደህንነት ውጤት (seat belt) አልባ መንዳት-",
+        "options": ["የተከለከለ ነው", "ይፈቀዳል", "በከተማ ውስጥ ይፈቀዳል", "ለአሽከርካሪ ብቻ ይፈቀዳል"],
+        "answer": 0,
+        "explanation": "ሁሉም አሽከርካሪ እና ተሳፋሪ የደህንነት ውጤት መሸረብ ግዴታ ነው።"
+      },
+      "en": {
+        "question": "Driving without a seat belt is:",
+        "options": ["Forbidden", "Allowed", "Allowed in cities", "Required only for the driver"],
+        "answer": 0,
+        "explanation": "Both driver and passengers must wear seat belts at all times; it is a basic legal requirement."
+      }
+    },
+    {
+      "id": "Q015",
+      "category": "safety",
+      "image": "",
+      "am": {
+        "question": "በእረፍት ጊዜ ውሃ ሲጠጡ መንዳት ምን ያስከትላል?",
+        "options": ["የእንቅልፍ ችግር የለም", "ስሜት የመጥፋት አደጋ አለ", "ፍጥነት ይጨምራል", "ነዋሪ ይሆናል"],
+        "answer": 1,
+        "explanation": "እንቅልፍ ሲያጡ ወይም የሞተ ልክ ሲሆኑ መንዳት ስሜት ያጣል፤ በአደጋ ይጨምራል። እረፍት ያድርጉ።"
+      },
+      "en": {
+        "question": "Driving while very tired is dangerous because you:",
+        "options": ["Drive faster than needed", "May fall asleep or lose concentration", "Use more fuel", "Break the speed limit only"],
+        "answer": 1,
+        "explanation": "Fatigue slows your reactions and can make you fall asleep at the wheel. Take a break and rest before driving on."
+      }
+    },
+    {
+      "id": "Q016",
+      "category": "safety",
+      "image": "",
+      "am": {
+        "question": "በዝናብ የተበከለ መንገድ ላይ ስለ መንዳት የትኛው ትክክል ነው?",
+        "options": ["እንደ ተለመደው ውሰድ", "ፍጥነት እና ካልን ጨምር", "ብረኪ ውሰድ", "ብርሃን አብራ"],
+        "answer": 1,
+        "explanation": "በዝናብ መንገድ የተሟላ ይሆናል፤ ፍጥነት እና ካልን ይጨምሩ።"
+      },
+      "en": {
+        "question": "What should you do when driving on a wet road after rain?",
+        "options": ["Drive as usual", "Reduce speed and increase following distance", "Use high beam only", "Brake harder"],
+        "answer": 1,
+        "explanation": "Wet roads reduce grip, so lower your speed and keep a much bigger gap from the vehicle in front."
+      }
+    },
+    {
+      "id": "Q017",
+      "category": "vehicle_basics",
+      "image": "",
+      "am": {
+        "question": "የኤንጂን ዘይት ቢነሳ ምን ማድረግ ይገባል?",
+        "options": ["መንዳት መቀጠል", "ማጠፍ እና ማስተካከል", "ብዙ ውሃ ማፍሰስ", "በረዶ ማስቀመጥ"],
+        "answer": 1,
+        "explanation": "ዘይት ካነሳ ኤንጂኑ ሊቃጠል ይችላል፤ መኪናውን አጥፍተው ዘይቱን ያስተካክሉ።"
+      },
+      "en": {
+        "question": "The engine oil warning light comes on while driving. What should you do?",
+        "options": ["Keep driving", "Stop safely and check the oil level", "Pour water into the engine", "Drive faster to cool the engine"],
+        "answer": 1,
+        "explanation": "Low oil pressure can destroy the engine. Stop in a safe place, switch off, and check the oil level."
+      }
+    },
+    {
+      "id": "Q018",
+      "category": "vehicle_basics",
+      "image": "",
+      "am": {
+        "question": "የመኪና የእግር ብሬክ ሲያልፍ ማለት ምን ማለት ነው?",
+        "options": ["ማንኛውም ችግር የለም", "አደገኛ ነው- አቁሙ", "ዘይት አስፈልጋል", "የባትሪ ችግር ነው"],
+        "answer": 1,
+        "explanation": "የብሬክ ማልፋት አደገኛ ነው። በቀጥታ የቴክኒሻን አገልግሎት ይፈልጋል።"
+      },
+      "en": {
+        "question": "What does it mean if the brake pedal feels soft and sinks?",
+        "options": ["Nothing, it is normal", "A serious brake problem - stop driving", "The car needs fuel", "The battery is flat"],
+        "answer": 1,
+        "explanation": "A soft or sinking brake pedal can mean a fluid leak or brake failure. Stop safely and call for service."
+      }
+    },
+    {
+      "id": "Q019",
+      "category": "vehicle_basics",
+      "image": "",
+      "am": {
+        "question": "የትራፊክ መብራት ያልሠራ ሲሆን የመጀመሪያ ምን ማድረግ ይገባል?",
+        "options": ["በረዶ ማስቀመጥ", "የብልቃጥ ቦታውን ማረጋገጥ", "ኤንጂኑን ማርዳት", "ውሃ ማፍሰስ"],
+        "answer": 1,
+        "explanation": "የመብራት ብልቃጥ ሲበላሽ የመጀመሪያ ምርመራ የብልቃጥ ቦታውን ማረጋገጥ ነው።"
+      },
+      "en": {
+        "question": "A headlight stops working. What is the first thing to check?",
+        "options": ["The fuel level", "The bulb and fuse", "The engine oil", "The tires"],
+        "answer": 1,
+        "explanation": "A dead headlight is usually a blown bulb or a blown fuse - check those first before calling a mechanic."
+      }
+    },
+    {
+      "id": "Q020",
+      "category": "vehicle_basics",
+      "image": "",
+      "am": {
+        "question": "የጎማ ግፊት መጠቀሚያ ስንት ጊዜ ልመርምር?",
+        "options": ["አያስፈልግም", "ወር አንድ ጊዜ ወይም ከአብዛኛው የበለጠ", "አመት አንድ ጊዜ", "ከተበላሸ ብቻ"],
+        "answer": 1,
+        "explanation": "የጎማ ግፊት በወር ወይም ከዚያ በበለጠ በተደጋጋሚ ይመርምሩ፤ ዝቅተኛ ግፊት የጎማ ብክንት እና ከፍተኛ የነዳጅ ፍጆታ ያስከትላል።"
+      },
+      "en": {
+        "question": "How often should you check your tire pressure?",
+        "options": ["Never", "About once a month or more often", "Once a year", "Only after a puncture"],
+        "answer": 1,
+        "explanation": "Check tire pressure about monthly and before long trips. Low pressure causes tire damage and higher fuel use."
+      }
+    }
+  ]
+}
