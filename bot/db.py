@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import aiosqlite
 
 from bot.config import config
@@ -56,28 +58,66 @@ CREATE TABLE IF NOT EXISTS schools (
     name     TEXT NOT NULL,
     paid_out REAL DEFAULT 0
 );
+
+CREATE TABLE IF NOT EXISTS quiz_sessions (
+    user_id    INTEGER PRIMARY KEY,
+    data       TEXT NOT NULL,
+    updated_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS fsm_states (
+    key        TEXT PRIMARY KEY,
+    state      TEXT,
+    data       TEXT NOT NULL DEFAULT '{}',
+    updated_at TEXT DEFAULT (datetime('now'))
+);
 """
 
 
+def _connect() -> aiosqlite.Connection:
+    return aiosqlite.connect(config.db_path)
+
+
+async def _configure_connection(conn: aiosqlite.Connection) -> None:
+    await conn.execute("PRAGMA busy_timeout=5000;")
+    if config.db_path != ":memory:":
+        await conn.execute("PRAGMA journal_mode=WAL;")
+
+
 async def init_db() -> None:
-    async with aiosqlite.connect(config.db_path) as db:
-        await db.executescript(SCHEMA)
-        await db.commit()
+    if config.db_path != ":memory:":
+        Path(config.db_path).parent.mkdir(parents=True, exist_ok=True)
+    async with _connect() as conn:
+        await _configure_connection(conn)
+        await conn.executescript(SCHEMA)
+        await conn.commit()
 
 
 async def fetch_all(query: str, params: tuple = ()) -> list[tuple]:
-    async with aiosqlite.connect(config.db_path) as db:
-        rows = await db.execute_fetchall(query, params)
-    return rows
+    async with _connect() as conn:
+        await _configure_connection(conn)
+        rows = await conn.execute_fetchall(query, params)
+    return list(rows)
 
 
 async def fetch_one(query: str, params: tuple = ()) -> tuple | None:
-    async with aiosqlite.connect(config.db_path) as db:
-        rows = await db.execute_fetchall(query, params)
+    async with _connect() as conn:
+        await _configure_connection(conn)
+        rows = await conn.execute_fetchall(query, params)
     return rows[0] if rows else None
 
 
-async def execute(query: str, params: tuple = ()) -> None:
-    async with aiosqlite.connect(config.db_path) as db:
-        await db.execute(query, params)
-        await db.commit()
+async def execute(query: str, params: tuple = ()) -> int:
+    async with _connect() as conn:
+        await _configure_connection(conn)
+        cur = await conn.execute(query, params)
+        await conn.commit()
+        return cur.rowcount
+
+
+async def execute_insert(query: str, params: tuple = ()) -> int:
+    async with _connect() as conn:
+        await _configure_connection(conn)
+        cur = await conn.execute(query, params)
+        await conn.commit()
+        return cur.lastrowid or 0
