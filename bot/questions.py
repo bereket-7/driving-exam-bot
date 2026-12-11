@@ -7,14 +7,32 @@ from bot.config import config
 
 
 @dataclass(frozen=True)
-class Question:
-    id: str
-    category: str
-    image: str
+class QuestionVariant:
     question: str
     options: list[str]
     answer: int
     explanation: str
+
+
+@dataclass(frozen=True)
+class Question:
+    id: str
+    category: str
+    image: str
+    am: QuestionVariant
+    en: QuestionVariant
+
+    def for_lang(self, lang: str) -> QuestionVariant:
+        return self.en if lang == "en" else self.am
+
+
+def _variant(raw: dict) -> QuestionVariant:
+    return QuestionVariant(
+        question=raw["question"],
+        options=list(raw["options"]),
+        answer=int(raw["answer"]),
+        explanation=raw.get("explanation", ""),
+    )
 
 
 @lru_cache
@@ -26,10 +44,8 @@ def load_bank() -> tuple[list[Question], dict[str, str], dict[str, str]]:
             id=q["id"],
             category=q["category"],
             image=q.get("image", ""),
-            question=q["am"]["question"],
-            options=q["am"]["options"],
-            answer=q["am"]["answer"],
-            explanation=q["am"]["explanation"],
+            am=_variant(q["am"]),
+            en=_variant(q.get("en", q["am"])),
         )
         for q in data["questions"]
     ]
